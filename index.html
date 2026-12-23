@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://i.ytimg.com; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
+<title>The Vault</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Montserrat:wght@800&display=swap">
+<style>
+:root{--red:#ef233c;--yellow:#ffd60a;--ink:#1a1a1a;--soft:#6b6b6b;--line:#e6e6e6}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:500 16px/1.5 Quicksand,sans-serif;color:var(--ink);background:#fafafa radial-gradient(rgba(115,115,115,.12) 1px,transparent 1px) 0 0/24px 24px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid rgba(239,35,60,.45);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+header>div{max-width:1280px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font:700 clamp(18px,4.5vw,24px) Fredoka,sans-serif;white-space:nowrap}
+.clown{width:42px;height:42px;display:grid;place-items:center;font-size:23px;background:#fff;border:2px solid var(--red);border-radius:14px;transition:transform .3s}
+.logo:hover .clown{transform:scale(1.1) rotate(6deg)}
+nav{display:flex;gap:4px;padding:5px;background:#f1f1f1;border:1px solid var(--line);border-radius:15px}
+nav button{border:0;background:none;min-height:36px;padding:6px 15px;border-radius:11px;font:500 15px Fredoka,sans-serif;color:var(--soft)}
+nav button[aria-current=page]{background:var(--red);color:#fff}
+main{flex:1;width:100%;max-width:1280px;margin:auto;padding:clamp(22px,4vw,46px) 20px}
+h1{font:800 clamp(30px,5vw,48px)/1.1 Montserrat,sans-serif;margin:0 0 22px;letter-spacing:-.02em}
+input{width:100%;padding:13px 18px;background:#fff;border:2px solid var(--line);border-radius:16px;font-size:16px}
+input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(239,35,60,.12)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:26px;margin-top:28px}
+.card{background:#fff;border:3px solid var(--line);border-radius:24px;overflow:hidden;transition:.3s}
+.card:hover{border-color:rgba(239,35,60,.35);box-shadow:0 14px 30px rgba(239,35,60,.1)}
+.card iframe,.thumb,.thumb img{display:block;width:100%;aspect-ratio:16/9;border:0;background:#111}
+.thumb{position:relative;padding:0}.thumb img{object-fit:cover}.thumb:focus-visible{outline-offset:-5px}
+.thumb span{position:absolute;inset:0;margin:auto;width:66px;height:66px;display:grid;place-items:center;border-radius:50%;background:var(--red);box-shadow:0 5px 20px rgba(0,0,0,.4);transition:transform .2s}
+.thumb span:after{content:"";margin-left:5px;border:solid transparent;border-width:13px 0 13px 21px;border-left-color:#fff}.thumb:hover span{transform:scale(1.1)}
+.card h2{margin:0;padding:17px 20px;font:600 18px/1.35 Fredoka,sans-serif;overflow-wrap:anywhere}
+.center{min-height:58vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.center h1{margin:12px 0 0}.center p{margin:0;color:var(--soft);font-size:18px}
+.big{width:112px;height:112px;display:grid;place-items:center;font-size:58px;background:#fff;border:4px solid var(--red);border-radius:32px;transform:rotate(3deg);box-shadow:0 18px 34px rgba(239,35,60,.18)}
+#lock form{width:min(100%,340px);display:grid;gap:12px;margin-top:20px}
+#lock form button{border:0;padding:14px;border-radius:16px;background:var(--red);color:#fff;font-weight:700}
+#lock form button:disabled{opacity:.65;cursor:wait}
+#error{min-height:24px;color:#c1121f!important;font-size:15px!important}
+#none{text-align:center;padding:70px 0;color:var(--soft);font-size:19px}
+footer{padding:20px;text-align:center;font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+footer button{border:0;background:none;text-decoration:underline;padding:8px;color:var(--soft)}
+@media(max-width:380px){nav button{padding:6px 10px}header>div{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div><div class="logo"><span class="clown" aria-hidden="true">🤡</span>The Vault</div>
+<nav id="nav" hidden><button data-page="videos" aria-current="page">Videos</button><button data-page="vibes">Vibes</button></nav></div></header>
+<main>
+<section id="lock" class="center" hidden><div class="big" aria-hidden="true">🤡</div><h1>Clowns only</h1><p>What's the password?</p>
+<form id="form"><input id="pw" type="password" aria-label="Password" autocomplete="current-password" required autofocus><button id="go">Let me in</button><p id="error" role="alert"></p></form></section>
+<section id="videos" hidden><h1>Videos</h1><input id="search" type="search" placeholder="Search the vault..." aria-label="Search the vault"><div id="grid"></div><p id="none" hidden>🔍<br>Nothing found. Try a different search.</p></section>
+<section id="vibes" class="center" hidden><div class="big" aria-hidden="true">🚧</div><h1>Coming soon</h1><p>Something cool is brewing. Check back later for more vibes. 🎈</p></section>
+</main>
+<footer>Made with 🤡 for the group chat.<span id="out" hidden><br><button id="forget">Lock the vault on this device</button></span></footer>
+<script>
+const LOCKED = {"list":[{"title":"Vegas","youtubeId":"RWCvWfcUUVQ"},{"title":"Halloween Pt 2","youtubeId":"4CaQtePovOs"},{"title":"San Diego 2022","youtubeId":"4Qfbp1FtnzA"},{"title":"Big Bear Asa 2021","youtubeId":"IVnva04WyVc"},{"title":"Random Vlog","youtubeId":"9SWu1SaN3Kk"},{"title":"Beach Montage","youtubeId":"0jQxzVn5PYo"},{"title":"Arrowhead","youtubeId":"qfmCOTL7n9I"},{"title":"Vardavar 2025 Montage","youtubeId":"qcM-fkKfQgU"},{"title":"Vardavar 2025 Directors Cut","youtubeId":"t7XnTNSlXLM"},{"title":"Horse Racing Vlog","youtubeId":"i2p-0XU8Yyw"},{"title":"New Camera Vlog","youtubeId":"Qw9HwHdqbgo"},{"title":"Boosters Halloween","youtubeId":"v9yeG3wl_90"},{"title":"Summer 2018","youtubeId":"cNC3gep-fB4"},{"title":"Shit Armenian Boys Say","youtubeId":"sY6RXn4c7uA"},{"title":"Highlight Room","youtubeId":"TXBhq1-vZec"},{"title":"Mammoth","youtubeId":"WmBdM_q8Ibc"},{"title":"Boosters Covid","youtubeId":"nmy00J17TAk"}]};
+const $ = (id) => document.getElementById(id), KEY = "clown-vault-key";
+const un64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const store = { get() { try { return localStorage.getItem(KEY) } catch { return null } }, set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY) } catch {} } };
+async function open(raw, box) {
+  const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+  return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: un64(box.iv) }, key, un64(box.data)));
+}
+async function keyFrom(password) {
+  const w = LOCKED.wrapped;
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password.normalize("NFC")), "PBKDF2", false, ["deriveBits"]);
+  return open(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: un64(w.salt), iterations: w.rounds }, base, 256), w);
+}
+const show = (page) => {
+  for (const s of ["lock", "videos", "vibes"]) $(s).hidden = s !== page;
+  $("nav").hidden = page === "lock"; $("out").hidden = page === "lock" || !!LOCKED.list;
+  document.querySelectorAll("nav button").forEach((b) => b.dataset.page === page ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+};
+const unlock = async (key) => fill(JSON.parse(new TextDecoder().decode(await open(key, LOCKED.videos))));
+function fill(videos) {
+  $("grid").replaceChildren(...videos.map((v) => {
+    const card = document.createElement("article"), thumb = document.createElement("button"), img = document.createElement("img"), h = document.createElement("h2");
+    const id = encodeURIComponent(v.youtubeId);
+    card.className = "card"; h.textContent = v.title;
+    thumb.className = "thumb"; thumb.setAttribute("aria-label", "Play " + v.title);
+    img.alt = ""; img.loading = "lazy"; img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    thumb.append(img, document.createElement("span"));
+    // The YouTube player only loads once someone taps the video.
+    thumb.addEventListener("click", () => {
+      const frame = document.createElement("iframe");
+      frame.title = v.title; frame.allowFullscreen = true;
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen";
+      frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?rel=0&autoplay=1&playsinline=1";
+      thumb.replaceWith(frame); frame.focus();
+    });
+    card.append(thumb, h); return card;
+  }));
+  show("videos");
+}
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("error").textContent = ""; $("go").disabled = true; $("go").textContent = "Checking...";
+  try { const key = await keyFrom($("pw").value); await unlock(key); store.set(btoa(String.fromCharCode(...key))); $("pw").value = ""; }
+  catch { $("error").textContent = "Nope, that's not it."; $("pw").select(); }
+  $("go").disabled = false; $("go").textContent = "Let me in";
+});
+$("search").addEventListener("input", (e) => {
+  const q = e.target.value.trim().toLowerCase(); let n = 0;
+  for (const c of $("grid").children) n += !(c.hidden = !c.lastChild.textContent.toLowerCase().includes(q));
+  $("none").hidden = n > 0;
+});
+$("nav").addEventListener("click", (e) => e.target.dataset.page && show(e.target.dataset.page));
+$("forget").addEventListener("click", () => { store.set(null); location.reload(); });
+const saved = store.get();
+if (LOCKED.list) fill(LOCKED.list);
+else if (saved) (async () => unlock(un64(saved)))().catch(() => { store.set(null); show("lock"); });
+else show("lock");
+</script>
+</body>
+</html>
